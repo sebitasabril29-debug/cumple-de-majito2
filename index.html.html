@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Cumpleaños Majito 🌹</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --rose: #c9748a;
+    --rose-light: #f5dde4;
+    --rose-dark: #8b3a50;
+    --gold: #c9a84c;
+    --gold-light: #f5ecd4;
+    --gold-dark: #7d6025;
+    --cream: #fdf6f0;
+    --cream-dark: #f0e8df;
+    --text-dark: #2d1a22;
+    --text-mid: #6b3d4e;
+    --text-soft: #a87080;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Cormorant Garamond', serif;
+    background-color: var(--cream);
+    color: var(--text-dark);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── PÉTALO CONFETTI ── */
+  .petals-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 3rem 2rem;
+    z-index: 1;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 50% 0%, rgba(201,116,138,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 40% at 80% 100%, rgba(201,168,76,0.12) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .ornament {
+    font-size: 1.4rem;
+    color: var(--gold);
+    letter-spacing: 0.4em;
+    margin-bottom: 1.2rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.2s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 10vw, 7rem);
+    font-weight: 700;
+    color: var(--rose-dark);
+    line-height: 1.05;
+    opacity: 0;
+    animation: fadeUp 1s 0.5s forwards;
+  }
+
+  .hero-subtitle {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.1rem, 3vw, 1.6rem);
+    font-style: italic;
+    color: var(--gold-dark);
+    margin-top: 0.6rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.8s forwards;
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 2rem auto;
+    width: min(400px, 80%);
+    opacity: 0;
+    animation: fadeUp 1s 1s forwards;
+  }
+
+  .divider-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+  }
+
+  .divider-rose { font-size: 1.4rem; }
+
+  .hero-message {
+    font-size: clamp(1.05rem, 2.5vw, 1.3rem);
+    font-style: italic;
+    color: var(--text-mid);
+    max-width: 600px;
+    line-height: 1.8;
+    opacity: 0;
+    animation: fadeUp 1s 1.2s forwards;
+  }
+
+  .scroll-hint {
+    margin-top: 3.5rem;
+    font-size: 0.9rem;
+    color: var(--text-soft);
+    letter-spacing: 0.15em;
+    opacity: 0;
+    animation: fadeUp 1s 1.8s forwards;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .scroll-arrow {
+    width: 24px;
+    height: 24px;
+    border-right: 2px solid var(--rose);
+    border-bottom: 2px solid var(--rose);
+    transform: rotate(45deg);
+    animation: bounce 1.8s infinite;
+  }
+
+  /* ── SECCIÓN MENSAJES ── */
+  .messages-section {
+    position: relative;
+    z-index: 1;
+    padding: 5rem 2rem 6rem;
+    text-align: center;
+  }
+
+  .section-label {
+    font-size: 0.85rem;
+    letter-spacing: 0.35em;
+    color: var(--gold-dark);
+    text-transform: uppercase;
+    margin-bottom: 0.7rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    color: var(--rose-dark);
+    margin-bottom: 1rem;
+  }
+
+  .section-intro {
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--text-soft);
+    margin-bottom: 3.5rem;
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .msg-card {
+    background: white;
+    border: 1px solid rgba(201, 116, 138, 0.25);
+    border-radius: 20px;
+    padding: 2.2rem 1.5rem;
+    cursor: pointer;
+    transition: transform 0.35s cubic-bezier(.34,1.56,.64,1), box-shadow 0.3s, border-color 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .msg-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 110%, rgba(201,116,138,0.08) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .msg-card:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 20px 50px rgba(139, 58, 80, 0.15);
+    border-color: rgba(201, 116, 138, 0.6);
+  }
+
+  .msg-card:hover::before { opacity: 1; }
+
+  .card-emoji {
+    font-size: 2.8rem;
+    margin-bottom: 1rem;
+    display: block;
+    transition: transform 0.3s;
+  }
+
+  .msg-card:hover .card-emoji { transform: scale(1.15); }
+
+  .card-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    color: var(--rose-dark);
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+
+  .card-sub {
+    font-size: 0.9rem;
+    font-style: italic;
+    color: var(--text-soft);
+  }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(45, 26, 34, 0.7);
+    backdrop-filter: blur(6px);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s;
+  }
+
+  .modal-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .modal {
+    background: var(--cream);
+    border-radius: 28px;
+    padding: 3rem 2.5rem;
+    max-width: 480px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    transform: translateY(30px) scale(0.96);
+    transition: transform 0.4s cubic-bezier(.34,1.4,.64,1);
+    border: 1px solid rgba(201,168,76,0.3);
+  }
+
+  .modal-overlay.active .modal {
+    transform: translateY(0) scale(1);
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 1.2rem; right: 1.4rem;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: var(--text-soft);
+    cursor: pointer;
+    transition: color 0.2s;
+    line-height: 1;
+  }
+
+  .modal-close:hover { color: var(--rose-dark); }
+
+  .modal-sender-icon {
+    font-size: 3.5rem;
+    margin-bottom: 0.8rem;
+    display: block;
+  }
+
+  .modal-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--rose-dark);
+    margin-bottom: 0.3rem;
+  }
+
+  .modal-subtitle {
+    font-size: 1rem;
+    font-style: italic;
+    color: var(--text-soft);
+    margin-bottom: 2rem;
+  }
+
+  .audio-box {
+    background: white;
+    border-radius: 18px;
+    padding: 1.5rem;
+    border: 1px solid rgba(201, 116, 138, 0.2);
+    margin-bottom: 1rem;
+  }
+
+  .audio-label {
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    color: var(--text-soft);
+    margin-bottom: 0.8rem;
+    font-style: italic;
+  }
+
+  audio {
+    width: 100%;
+    outline: none;
+    border-radius: 50px;
+    height: 42px;
+  }
+
+  audio::-webkit-media-controls-panel {
+    background: var(--rose-light);
+  }
+
+  .upload-btn {
+    display: inline-block;
+    margin-top: 0.6rem;
+    padding: 0.6rem 1.4rem;
+    border: 1.5px dashed var(--rose);
+    border-radius: 50px;
+    color: var(--rose-dark);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.95rem;
+    font-style: italic;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .upload-btn:hover { background: var(--rose-light); }
+
+  .upload-input { display: none; }
+
+  .modal-note {
+    font-size: 0.85rem;
+    color: var(--text-soft);
+    font-style: italic;
+    margin-top: 1.2rem;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 2.5rem 2rem 4rem;
+    border-top: 1px solid rgba(201,168,76,0.2);
+  }
+
+  .footer-msg {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-style: italic;
+    color: var(--text-mid);
+  }
+
+  .footer-heart {
+    font-size: 1.5rem;
+    color: var(--rose);
+    margin-top: 0.5rem;
+    display: block;
+    animation: heartbeat 2s infinite;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: rotate(45deg) translateY(0); }
+    50%       { transform: rotate(45deg) translateY(6px); }
+  }
+
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    14%       { transform: scale(1.2); }
+    28%       { transform: scale(1); }
+    42%       { transform: scale(1.15); }
+    56%       { transform: scale(1); }
+  }
+
+  @media (max-width: 480px) {
+    .cards-grid { grid-template-columns: 1fr 1fr; }
+    .modal { padding: 2.5rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Pétalos animados -->
+<canvas class="petals-canvas" id="petals"></canvas>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="ornament">✦ &nbsp; Feliz Cumpleaños &nbsp; ✦</p>
+  <h1 class="hero-title">Majito</h1>
+  <p class="hero-subtitle">El amor de mi vida</p>
+
+  <div class="divider">
+    <span class="divider-line"></span>
+    <span class="divider-rose">🌹</span>
+    <span class="divider-line"></span>
+  </div>
+
+  <p class="hero-message">
+    Sé que no es el mejor regalo<br>
+    ni tampoco es la mejor página,<br>
+    pero créeme que va con<br>
+    <em>todo el amor</em> del mundo.
+  </p>
+
+  <div class="scroll-hint">
+    <span>Escucha tus mensajes</span>
+    <span class="scroll-arrow"></span>
+  </div>
+</section>
+
+<!-- MENSAJES -->
+<section class="messages-section">
+  <p class="section-label">Con amor, para ti</p>
+  <h2 class="section-title">Tus mensajes especiales</h2>
+  <p class="section-intro">Toca a quien quieras escuchar 🌸</p>
+
+  <div class="cards-grid">
+    <div class="msg-card" onclick="openModal('papa')">
+      <span class="card-emoji">👨</span>
+      <p class="card-label">Papá</p>
+      <p class="card-sub">Te tiene algo especial</p>
+    </div>
+    <div class="msg-card" onclick="openModal('mama')">
+      <span class="card-emoji">👩</span>
+      <p class="card-label">Mamá</p>
+      <p class="card-sub">Con todo su amor</p>
+    </div>
+    <div class="msg-card" onclick="openModal('achi')">
+      <span class="card-emoji">🧡</span>
+      <p class="card-label">Achi</p>
+      <p class="card-sub">Un mensaje del corazón</p>
+    </div>
+    <div class="msg-card" onclick="openModal('novio')">
+      <span class="card-emoji">💌</span>
+      <p class="card-label">Tu novio</p>
+      <p class="card-sub">El que más te ama</p>
+    </div>
+  </div>
+</section>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeOnOverlay(event)">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+
+    <span class="modal-sender-icon" id="modal-icon">👨</span>
+    <h3 class="modal-title" id="modal-title">Papá</h3>
+    <p class="modal-subtitle" id="modal-subtitle">Un mensaje con todo su amor</p>
+
+    <div class="audio-box" id="audio-box">
+      <p class="audio-label" id="audio-label">Dale play para escuchar ♪</p>
+      <audio id="audio-player" controls preload="none">
+        <source id="audio-source" src="" type="audio/mpeg">
+        Tu navegador no soporta audio.
+      </audio>
+    </div>
+
+    <label class="upload-btn" id="upload-label">
+      🎵 Subir audio
+      <input class="upload-input" type="file" id="audio-upload" accept="audio/*" onchange="loadAudio(event)">
+    </label>
+
+    <p class="modal-note" id="modal-note">Selecciona el archivo de audio para reproducirlo</p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p class="footer-msg">Que este día sea tan hermoso como tú</p>
+  <span class="footer-heart">♥</span>
+</footer>
+
+<script>
+/* ── PÉTALOS ── */
+const canvas = document.getElementById('petals');
+const ctx = canvas.getContext('2d');
+let petals = [];
+
+function resize() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+function randomPetal() {
+  return {
+    x: Math.random() * canvas.width,
+    y: -20,
+    r: 5 + Math.random() * 8,
+    speed: 0.6 + Math.random() * 1.2,
+    drift: (Math.random() - 0.5) * 0.7,
+    rot: Math.random() * Math.PI * 2,
+    rotSpeed: (Math.random() - 0.5) * 0.04,
+    alpha: 0.4 + Math.random() * 0.5,
+    color: Math.random() > 0.4 ? '#e8a0b0' : '#e8d09a'
+  };
+}
+
+for (let i = 0; i < 30; i++) {
+  const p = randomPetal();
+  p.y = Math.random() * canvas.height;
+  petals.push(p);
+}
+
+function drawPetal(p) {
+  ctx.save();
+  ctx.translate(p.x, p.y);
+  ctx.rotate(p.rot);
+  ctx.globalAlpha = p.alpha;
+  ctx.fillStyle = p.color;
+  ctx.beginPath();
+  ctx.ellipse(0, 0, p.r, p.r * 0.55, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+function animatePetals() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  for (let p of petals) {
+    drawPetal(p);
+    p.y += p.speed;
+    p.x += p.drift;
+    p.rot += p.rotSpeed;
+    if (p.y > canvas.height + 20) {
+      Object.assign(p, randomPetal());
+    }
+  }
+  if (petals.length < 35 && Math.random() < 0.02) {
+    petals.push(randomPetal());
+  }
+  requestAnimationFrame(animatePetals);
+}
+animatePetals();
+
+/* ── MODAL ── */
+const senders = {
+  papa:  { icon: '👨', title: 'Papá',       sub: 'Con todo su amor' },
+  mama:  { icon: '👩', title: 'Mamá',       sub: 'El amor más grande' },
+  achi:  { icon: '🧡', title: 'Achi',       sub: 'Un mensaje del corazón' },
+  novio: { icon: '💌', title: 'Tu novio',   sub: 'El que más te ama en este mundo' }
+};
+
+let currentSender = null;
+const audioFiles = {};   /* key = sender, value = object URL */
+
+function openModal(sender) {
+  currentSender = sender;
+  const s = senders[sender];
+  document.getElementById('modal-icon').textContent = s.icon;
+  document.getElementById('modal-title').textContent = s.title;
+  document.getElementById('modal-subtitle').textContent = s.sub;
+
+  const player = document.getElementById('audio-player');
+  const src    = document.getElementById('audio-source');
+
+  const audioMap = {
+    papa:  'audio-papa.mp3',
+    mama:  'audio-mama.mp3',
+    achi:  'audio-achi.mp3',
+    novio: 'audio-novio.mp3'
+  };
+  src.src = audioMap[sender];
+  player.load();
+  document.getElementById('modal-note').textContent = 'Dale play para escuchar ♪';
+  document.getElementById('upload-label').style.display = 'none';
+
+  document.getElementById('modal-overlay').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  const player = document.getElementById('audio-player');
+  player.pause();
+  document.getElementById('modal-overlay').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+function closeOnOverlay(e) {
+  if (e.target === document.getElementById('modal-overlay')) closeModal();
+}
+
+function loadAudio(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+
+  if (audioFiles[currentSender]) {
+    URL.revokeObjectURL(audioFiles[currentSender]);
+  }
+
+  const url = URL.createObjectURL(file);
+  audioFiles[currentSender] = url;
+
+  const src = document.getElementById('audio-source');
+  src.src = url;
+  const player = document.getElementById('audio-player');
+  player.load();
+  document.getElementById('modal-note').textContent = 'Archivo cargado. Dale play ♪';
+  document.getElementById('upload-label').style.display = 'none';
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeModal();
+});
+</script>
+
+</body>
+</html>
